@@ -1,0 +1,91 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-bg-base text-fg font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-fg;
+  }
+
+  /* Restrained, premium focus ring — no glow. */
+  :focus-visible {
+    @apply outline-none ring-1 ring-accent ring-offset-2 ring-offset-bg-base;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-fg;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full px-gutter;
+    max-width: var(--shell-max);
+  }
+
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  .eyebrow {
+    @apply text-eyebrow uppercase text-fg-muted;
+    font-weight: 500;
+  }
+
+  /* Hairline divider — institutional, not decorative. */
+  .hairline {
+    @apply h-px w-full bg-border;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Replace with a subtle grain via CSS noise if desired later. */
+  .surface-grain {
+    background-image: radial-gradient(rgb(var(--color-fg) / 0.012) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}

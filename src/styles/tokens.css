@@ -1,0 +1,58 @@
+/**
+ * NOVA — Design Tokens
+ * Single source of truth for color, surface, and motion primitives.
+ * Tailwind reads these via rgb(var(--token) / <alpha-value>).
+ */
+
+:root {
+  /* ── Color · Surfaces ───────────────────────────────────────── */
+  --color-bg-base: 10 10 11;         /* near-black, cinematic */
+  --color-bg-subtle: 16 16 18;
+  --color-bg-elevated: 22 22 25;
+
+  /* ── Color · Foreground ─────────────────────────────────────── */
+  --color-fg: 244 244 240;           /* warm white */
+  --color-fg-muted: 168 168 162;
+  --color-fg-subtle: 110 110 106;
+
+  /* ── Color · Border ─────────────────────────────────────────── */
+  --color-border: 38 38 42;
+  --color-border-strong: 60 60 66;
+
+  /* ── Color · Accent ─────────────────────────────────────────── */
+  --color-accent: 199 165 114;       /* warm institutional gold */
+  --color-accent-muted: 122 102 70;
+
+  /* ── Motion ─────────────────────────────────────────────────── */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-slow: 520ms;
+  --duration-slower: 840ms;
+
+  /* ── Layout ─────────────────────────────────────────────────── */
+  --shell-max: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Section rhythm — orchestrate page cadence with one scale.        */
+  --section-y-xs: clamp(2rem, 5vw, 3.5rem);
+  --section-y-sm: clamp(3rem, 7vw, 5rem);
+  --section-y: clamp(4rem, 10vw, 8rem);
+  --section-y-lg: clamp(6rem, 13vw, 11rem);
+  --section-y-xl: clamp(8rem, 16vw, 14rem);
+
+  --nav-h: 4rem;
+
+  /* ── Type ───────────────────────────────────────────────────── */
+  --tracking-display: -0.025em;
+  --tracking-eyebrow: 0.18em;
+}
+
+/* Reserved for future themes — institutional brand stays dark-first. */
+@media (prefers-color-scheme: light) {
+  /* Intentionally empty: NOVA is a dark-first surface. */
+}
